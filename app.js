@@ -171,6 +171,8 @@ fetch('assets/route-map.json').then(response => {
   if (document.fonts) document.fonts.ready.then(syncMapOffset);
   setView();
   paint();
+  // Sticky phone-map clearance is reliable only after enhancement succeeds.
+  document.documentElement.classList.add('map-ready');
 }).catch(() => {
   // The full route, all seven map links and the static map remain usable.
 });

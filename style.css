@@ -140,7 +140,8 @@ strong{font-weight:400}
   .trip-plan{margin:0 0 24px}
   .plan-stops{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
   .journey{display:block}
-  .map-lane{position:sticky;top:0;z-index:10;margin:0 -20px 24px}
+  .map-lane{position:static;z-index:10;margin:0 -20px 24px}
+  .map-ready .map-lane{position:sticky;top:0}
   .map-card{display:grid;grid-template-columns:43% minmax(0,1fr);gap:8px 16px;position:static;padding:12px 20px;background:var(--bg);border:0;border-block:1px solid var(--border)}
   .map-reading:not([hidden]){display:block;grid-column:2;grid-row:1;justify-self:start;padding:0;min-height:44px;font-size:var(--type-ui)}
   .map-topline{grid-column:2;grid-row:2;justify-content:flex-start}
@@ -153,7 +154,8 @@ strong{font-weight:400}
   .map-card.is-reading :is(.map-stage,.map-current,.map-topline){display:none}
   .map-card.is-reading .map-jump{grid-column:1;grid-row:1}
   .map-card.is-reading .map-reading{grid-column:2;grid-row:1;justify-self:end;white-space:nowrap}
-  .stop-poster,.tips-panel{scroll-margin-top:var(--map-offset,92px)}
+  .stop-poster,.tips-panel{scroll-margin-top:24px}
+  .map-ready :is(.stop-poster,.tips-panel){scroll-margin-top:var(--map-offset,92px)}
   .stop-poster{padding-bottom:80px}
   .stop-header{display:grid;grid-template-columns:minmax(0,1fr) auto;margin-bottom:20px;gap:8px 16px}
   .stop-header>div{display:contents}
