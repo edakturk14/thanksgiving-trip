@@ -149,6 +149,9 @@ fetch('assets/route-map.json').then(response => {
   jump.addEventListener('change', () => {
     const story = stories[Number(jump.value)];
     story.classList.add('in-view');
+    const heading = story.querySelector('h3');
+    heading.tabIndex = -1;
+    heading.focus({preventScroll: true});
     story.scrollIntoView({behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start'});
   });
   window.addEventListener('scroll', schedule, {passive: true});
