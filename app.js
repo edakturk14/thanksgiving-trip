@@ -100,10 +100,13 @@ fetch('assets/route-map.json').then(response => {
 
   function paint() {
     frame = 0;
-    const focus = window.innerHeight * (narrowMap.matches ? .69 : .53);
+    const covered = narrowMap.matches
+      ? Math.max(0, Math.min(window.innerHeight, mapCard.getBoundingClientRect().bottom)) : 0;
+    const readingHeight = window.innerHeight - covered;
+    const focus = covered + readingHeight * .53;
     const positions = stories.map(story => {
       const bounds = story.getBoundingClientRect();
-      return bounds.top + Math.min(bounds.height * .45, window.innerHeight * .26);
+      return bounds.top + Math.min(bounds.height * .45, readingHeight * .26);
     });
     let current = 0;
     for (let i = 1; i < positions.length; i++) if (positions[i] <= focus) current = i;
@@ -146,13 +149,19 @@ fetch('assets/route-map.json').then(response => {
     setReadingView();
     schedule();
   });
-  jump.addEventListener('change', () => {
+  function jumpToStop() {
     const story = stories[Number(jump.value)];
     story.classList.add('in-view');
-    const heading = story.querySelector('h3');
-    heading.tabIndex = -1;
-    heading.focus({preventScroll: true});
     story.scrollIntoView({behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start'});
+    return story;
+  }
+  jump.addEventListener('change', jumpToStop);
+  // Native select arrows must keep working; hand off focus only when leaving it.
+  jump.addEventListener('keydown', event => {
+    if (event.key === 'Tab' && !event.shiftKey) {
+      event.preventDefault();
+      jumpToStop().querySelector('.stop-header a').focus({preventScroll: true});
+    }
   });
   window.addEventListener('scroll', schedule, {passive: true});
   window.addEventListener('resize', () => { setView(); schedule(); }, {passive: true});
