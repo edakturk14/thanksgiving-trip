@@ -122,13 +122,13 @@ fetch('assets/route-map.json').then(response => {
     const angle = Math.atan2(ahead.y - behind.y, ahead.x - behind.x) * 180 / Math.PI;
     car.setAttribute('transform', `translate(${point.x} ${point.y}) rotate(${angle}) scale(${fullUS ? 3 : 1})`);
     road.style.strokeDashoffset = String(length * (1 - progress));
+    if (document.activeElement !== jump) jump.value = String(current);
     if (current !== selected) {
       selected = current;
       const heading = stories[current].querySelector('h3');
       document.querySelector('#map-place').textContent = heading.firstChild.textContent.trim();
       document.querySelector('#map-day').textContent = heading.querySelector('span').textContent;
       document.querySelector('#map-count').textContent = `${String(current + 1).padStart(2, '0')} / 07`;
-      jump.value = String(current);
       document.querySelectorAll('.plan-stops a').forEach((link, i) => {
         if (i === current) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
@@ -156,6 +156,7 @@ fetch('assets/route-map.json').then(response => {
     return story;
   }
   jump.addEventListener('change', jumpToStop);
+  jump.addEventListener('blur', schedule);
   // Native select arrows must keep working; hand off focus only when leaving it.
   jump.addEventListener('keydown', event => {
     if (event.key === 'Tab' && !event.shiftKey) {
