@@ -48,7 +48,8 @@ const car = document.querySelector('#route-car');
 const mapCard = document.querySelector('.map-card');
 const readingButton = document.querySelector('#map-reading');
 let fullUS = false;
-let readingMode = false;
+// Let phone readers enjoy the paintings; the full map stays one tap away.
+let readingMode = true;
 
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
   const reveal = new IntersectionObserver(entries => {
@@ -128,7 +129,6 @@ fetch('assets/route-map.json').then(response => {
       const heading = stories[current].querySelector('h3');
       document.querySelector('#map-place').textContent = heading.firstChild.textContent.trim();
       document.querySelector('#map-day').textContent = heading.querySelector('span').textContent;
-      document.querySelector('#map-count').textContent = `${String(current + 1).padStart(2, '0')} / 07`;
       document.querySelectorAll('.plan-stops a').forEach((link, i) => {
         if (i === current) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
