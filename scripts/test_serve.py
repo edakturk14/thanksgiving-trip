@@ -47,6 +47,14 @@ class StaticServerTests(unittest.TestCase):
             self.assertEqual(response.status, 200)
             self.assertIn(b'<title>Thanksgiving Trip', response.read())
 
+    def test_private_policy_ignores_case(self):
+        # Check the gate directly so Linux also detects case-insensitive-host leaks.
+        handler = PublicFiles.__new__(PublicFiles)
+        for path in ['/SCRIPTS/serve.py', '/ReAdMe.MD', '/%53CRIPTS/serve.py']:
+            with self.subTest(path=path):
+                handler.path = path
+                self.assertTrue(handler._private_path())
+
 
 if __name__ == '__main__':
     unittest.main()

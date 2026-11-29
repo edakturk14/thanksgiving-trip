@@ -21,7 +21,7 @@ class PublicFiles(SimpleHTTPRequestHandler):
 
     def _private_path(self):
         parts = Path(unquote(urlsplit(self.path).path)).parts
-        return any(part.startswith('.') or part in {'scripts', 'README.md'} for part in parts if part != '/')
+        return any(part.startswith('.') or part.casefold() in {'scripts', 'readme.md'} for part in parts if part != '/')
 
     def list_directory(self, path):
         self.send_error(404)
