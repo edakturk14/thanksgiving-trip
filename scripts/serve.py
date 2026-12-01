@@ -34,5 +34,5 @@ if __name__ == '__main__':
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     server = ThreadingHTTPServer(('0.0.0.0', args.port), partial(PublicFiles, directory=str(root)))
-    print(f'Thanksgiving Trip serving on port {args.port}', flush=True)
+    print(f'US Road Trip serving on port {args.port}', flush=True)
     server.serve_forever()
