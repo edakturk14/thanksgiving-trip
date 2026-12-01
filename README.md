@@ -26,7 +26,7 @@ node --check app.js
 
 ## Design and media
 - The approved typography edition pairs regular serif headings with one sans-serif body face. A compact, aligned title/navigation header makes the route and tips links easy to find; it stacks cleanly on phones. No italic headings, decorative badges, chapter labels or duplicate actions.
-- A compact shared type scale uses a 40px desktop title (32px on phones), 17px body text and 16px UI text. Section and stop headings remain subordinate to the title. The top has one visible title, a route summary and the optional day plan; the route section retains its screen-reader heading. Reduced top padding brings the paintings into view sooner without shrinking 44px interaction targets.
+- A shared type scale keeps stop/card headings below section headings. Body text is 18px; card and button copy is 17px. Balanced headings, tight heading line spacing and generous section spacing keep the guide readable.
 - The interactive map offers US and Southwest route views; the sage car follows the road as each stop arrives below. Seven uncropped 16:9 paintings reveal in route order.
 - Every stop includes a short introduction, two suggested activities and official visitor information. Activities are suggestions; firsthand comments come from the traveler's own notes. The Zion stay-length comment is a personal preference, not a change to the suggested day allocation. Sources are linked beside the activities: Visit Phoenix, Visit Sedona, National Park Service, Navajo Nation Parks & Recreation and Visit Las Vegas. Horseshoe Bend's 1.5-mile round trip is documented by the National Park Service at https://www.nps.gov/glca/planyourvisit/horseshoe-bend.htm.
 - Day allocation is a suggested ten-day itinerary, not a booking record.
