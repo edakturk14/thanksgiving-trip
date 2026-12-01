@@ -19,7 +19,7 @@ button,select,a,summary{touch-action:manipulation}
 button{cursor:pointer;color:inherit;background:none;border:0}
 a,button{-webkit-tap-highlight-color:transparent}
 a:hover,button:hover{text-decoration:underline;text-underline-offset:5px}
-:is(button,a,select,textarea,summary):focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+:is(button,a,select,summary,.tips-inner):focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 [hidden]{display:none!important}
 img{display:block;width:100%;height:auto}
 figure,h1,h2,h3,p{margin:0}
@@ -37,14 +37,8 @@ strong{font-weight:400}
 .site-header nav a{display:flex;align-items:center;min-height:44px;color:var(--text-muted);font-size:var(--type-ui);text-decoration:underline;text-decoration-color:var(--border);text-decoration-thickness:1px;text-underline-offset:7px}
 .site-header nav a:hover{color:var(--text);text-decoration-color:currentColor}
 .route-section{padding-bottom:112px;scroll-margin-top:24px}
-.guide-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 32px;padding-top:64px}
+.guide-tools{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:0 32px;padding-top:64px}
 .route-intro{color:var(--text-muted);margin-bottom:16px}
-.guide-actions button{display:flex;align-items:center;gap:16px;min-height:48px;border:1px solid var(--primary-action);padding:10px 20px;background:var(--primary-action);color:var(--primary-action-fg);font-size:var(--type-ui)}
-.guide-status{margin-bottom:24px;font-size:var(--type-ui)}
-.guide-status:empty{display:none}
-#copy-fallback{margin-bottom:32px}
-#copy-fallback label{display:block;margin-bottom:8px;font-size:var(--type-ui)}
-#itinerary-text{width:100%;min-height:200px;padding:16px;color:var(--text);background:var(--surface);border:1px solid var(--border);font:var(--type-ui)/1.65 var(--font)}
 .trip-plan{grid-column:1/-1;margin:40px 0 56px;border-block:1px solid var(--border)}
 .trip-plan summary{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:24px;cursor:pointer;list-style:none;font-size:var(--type-ui)}
 .trip-plan summary::-webkit-details-marker{display:none}
@@ -52,8 +46,10 @@ strong{font-weight:400}
 .trip-plan[open] summary::after{content:'−'}
 .plan-stops{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:24px;margin:0 0 24px;padding:0}
 .plan-stops li{min-width:0}
-.plan-stops a{display:flex;flex-direction:column;gap:8px;min-height:76px;padding-block:8px;font-size:var(--type-ui)}
+.plan-stops a{position:relative;display:flex;flex-direction:column;gap:8px;min-height:76px;padding-block:8px;font-size:var(--type-ui)}
 .plan-stops a span{color:var(--text-muted)}
+.plan-stops a>span:not(.plan-arrow){padding-right:26px}
+.plan-stops .plan-arrow{position:absolute;right:0;top:8px;color:var(--accent)}
 .plan-stops strong{font:400 var(--type-small-heading)/1.1 var(--display);text-wrap:balance}
 .plan-stops a[aria-current]{color:var(--accent)}
 .journey{display:grid;grid-template-columns:240px minmax(0,1fr) 300px;gap:40px;align-items:stretch}
@@ -100,6 +96,9 @@ strong{font-weight:400}
 .tips-list li{border-top:1px solid var(--border);padding-block:24px}
 .tips-list h3{font-size:var(--type-small-heading);margin-bottom:12px;text-wrap:balance}
 .tips-list p{font-size:var(--type-ui);text-wrap:pretty}
+@media(min-width:1301px){
+  .tips-inner{max-height:calc(100svh - 64px);overflow-y:auto;padding-inline-end:12px;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+}
 .site-footer{border-top:1px solid var(--border);padding-block:32px;display:flex;justify-content:space-between;align-items:center;gap:24px;font-size:var(--type-caption)}
 .site-footer>a{display:inline-flex;align-items:center;gap:16px;min-height:44px}
 .site-footer small{font-size:inherit;color:var(--text-muted)}
@@ -135,8 +134,6 @@ strong{font-weight:400}
   .site-header nav{gap:24px;justify-self:start}
   .guide-tools{padding-top:32px;gap:24px;align-items:start}
   .route-intro{margin-bottom:12px}
-  .guide-tools>div:first-child,.guide-actions{grid-column:1/-1}
-  .guide-actions button{padding-inline:16px}
   .trip-plan{margin:0 0 24px}
   .plan-stops{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
   .journey{display:block}

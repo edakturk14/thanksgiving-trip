@@ -45,7 +45,7 @@ class StaticServerTests(unittest.TestCase):
     def test_homepage_serves(self):
         with urlopen(self.base + '/') as response:
             self.assertEqual(response.status, 200)
-            self.assertIn(b'<title>Thanksgiving Trip', response.read())
+            self.assertIn(b'<title>US Road Trip', response.read())
 
     def test_private_policy_ignores_case(self):
         # Check the gate directly so Linux also detects case-insensitive-host leaks.
